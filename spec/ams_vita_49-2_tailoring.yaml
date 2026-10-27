@@ -1049,7 +1049,7 @@ sections:
       Range: 0:1
       Designation: .infoSource
       Function: Information source is a pointer to the Configuration Object or Antenna Information File (AIF) that describes
-        the VA (Virtual Antenna) being controlled by this packet. In order to ensure the Configuration Object index is unique,
+        the VA (Virtual Aperture) being controlled by this packet. In order to ensure the Configuration Object index is unique,
         the most significant 16 bits  (bits 31:16) of this field indicate the MEL, and the least significant 16 bits (bits
         15:0) indicate the Config Obj. or AIF index for that MEL.
       Field Size (words): '1'
@@ -2524,7 +2524,7 @@ sections:
       Range: '0'
       Designation: .infoSource
       Function: Information source is a pointer to the Configuration Object or Antenna Information File (AIF) that describes
-        the VA (Virtual Antenna) being controlled by this packet. In order to ensure the Configuration Object index is unique,
+        the VA (Virtual Aperture) being controlled by this packet. In order to ensure the Configuration Object index is unique,
         the most significant 16 bits  (bits 31:16) of this field indicate the MEL, and the least significant 16 bits (bits
         15:0) indicate the Config Obj. or AIF index for that MEL.
       Field Size (words): '1'
@@ -4548,7 +4548,7 @@ sections:
       Range: '0'
       Designation: .infoSource
       Function: Information source is a pointer to the Configuration Object or Antenna Information File (AIF) that describes
-        the VA (Virtual Antenna) being controlled by this packet. In order to ensure the Configuration Object index is unique,
+        the VA (Virtual Aperture) being controlled by this packet. In order to ensure the Configuration Object index is unique,
         the most significant 16 bits  (bits 31:16) of this field indicate the MEL, and the least significant 16 bits (bits
         15:0) indicate the Config Obj. or AIF index for that MEL.
       Field Size (words): '1'

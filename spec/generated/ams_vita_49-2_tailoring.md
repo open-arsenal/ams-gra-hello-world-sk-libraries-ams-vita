@@ -193,7 +193,7 @@ Control Packet Template
 |  | 24 | .controlleeUuid | N | 0 | 0 | Controlee UUID |  |  |  |  |
 |  | 23 | .controllerId | N | 0 | 0 | Controller ID |  |  |  |  |
 |  | 22 | .controllerUuid | N | 0 | 0 | Controller UUID |  |  |  |  |
-|  | 21 | .infoSource | E | 0 | 0:1 | Information source is a pointer to the Configuration Object or Antenna Information File (AIF) that describes the VA (Virtual Antenna) being controlled by this packet. In order to ensure the Configuration Object index is unique, the most significant 16 bits  (bits 31:16) of this field indicate the MEL, and the least significant 16 bits (bits 15:0) indicate the Config Obj. or AIF index for that MEL. |  |  | 1 |  |
+|  | 21 | .infoSource | E | 0 | 0:1 | Information source is a pointer to the Configuration Object or Antenna Information File (AIF) that describes the VA (Virtual Aperture) being controlled by this packet. In order to ensure the Configuration Object index is unique, the most significant 16 bits  (bits 31:16) of this field indicate the MEL, and the least significant 16 bits (bits 15:0) indicate the Config Obj. or AIF index for that MEL. |  |  | 1 |  |
 |  | 20 | .trackId | N | 0 | 0 | Track ID |  |  |  |  |
 |  | 19 | .countryCode | N | 0 | 0 | Country code |  |  |  |  |
 |  | 18 | .operator | N | 0 | 0 | Operator |  |  |  |  |
@@ -484,7 +484,7 @@ Extension AckR Packet Template (Acknowledgement packet with Response Data - only
 |  | 24 | .controlleeUuid | N | 0 | 0 | Controlee UUID |  |  |  |
 |  | 23 | .controllerId | N | 0 | 0 | Controller ID |  |  |  |
 |  | 22 | .controllerUuid | N | 0 | 0 | Controller UUID |  |  |  |
-|  | 21 | .infoSource | E | 0 | 0 | Information source is a pointer to the Configuration Object or Antenna Information File (AIF) that describes the VA (Virtual Antenna) being controlled by this packet. In order to ensure the Configuration Object index is unique, the most significant 16 bits  (bits 31:16) of this field indicate the MEL, and the least significant 16 bits (bits 15:0) indicate the Config Obj. or AIF index for that MEL. |  |  | 1 |
+|  | 21 | .infoSource | E | 0 | 0 | Information source is a pointer to the Configuration Object or Antenna Information File (AIF) that describes the VA (Virtual Aperture) being controlled by this packet. In order to ensure the Configuration Object index is unique, the most significant 16 bits  (bits 31:16) of this field indicate the MEL, and the least significant 16 bits (bits 15:0) indicate the Config Obj. or AIF index for that MEL. |  |  | 1 |
 |  | 20 | .trackId | N | 0 | 0 | Track ID |  |  |  |
 |  | 19 | .countryCode | N | 0 | 0 | Country code |  |  |  |
 |  | 18 | .operator | N | 0 | 0 | Operator |  |  |  |
@@ -958,7 +958,7 @@ Base Set Extension Data Context Packet Class
 |  | 24 | .controlleeUuid | N | 0 | 0 | Controlee UUID |  |
 |  | 23 | .controllerId | N | 0 | 0 | Controller ID |  |
 |  | 22 | .controllerUuid | N | 0 | 0 | Controller UUID |  |
-|  | 21 | .infoSource | E | 0 | 0 | Information source is a pointer to the Configuration Object or Antenna Information File (AIF) that describes the VA (Virtual Antenna) being controlled by this packet. In order to ensure the Configuration Object index is unique, the most significant 16 bits  (bits 31:16) of this field indicate the MEL, and the least significant 16 bits (bits 15:0) indicate the Config Obj. or AIF index for that MEL. | 1 |
+|  | 21 | .infoSource | E | 0 | 0 | Information source is a pointer to the Configuration Object or Antenna Information File (AIF) that describes the VA (Virtual Aperture) being controlled by this packet. In order to ensure the Configuration Object index is unique, the most significant 16 bits  (bits 31:16) of this field indicate the MEL, and the least significant 16 bits (bits 15:0) indicate the Config Obj. or AIF index for that MEL. | 1 |
 |  | 20 | .trackId | N | 0 | 0 | Track ID |  |
 |  | 19 | .countryCode | N | 0 | 0 | Country code |  |
 |  | 18 | .operator | N | 0 | 0 | Operator |  |
