@@ -13,6 +13,7 @@
 - [Validation](#validation)
 - [Generation](#generation)
 - [Tailoring Source](#tailoring-source)
+- [Contributing](#contributing)
 - [License](#license)
 
 ## Features
@@ -93,28 +94,24 @@ The target requires C++20 and exports the `include/` directory. Tests are built 
 
 ## Validation
 
-Build and run the test suite with host tools:
+Run full release validation (YAML schema validation, unit tests, cppcheck, clang-tidy, and repository audit):
+
+```bash
+make gate
+```
+
+You can also run incremental checks:
 
 ```bash
 make test
-```
-
-Run release validation, including tests, cppcheck, and clang-tidy:
-
-```bash
 make check
+make audit
 ```
 
-Run the same validation in the project container:
+The multi-stage container build validates environment parity and packages the runtime image:
 
 ```bash
-docker build -t ams-vita-test -f Containerfile .
-```
-
-Or with Podman:
-
-```bash
-podman build -t ams-vita-test -f Containerfile .
+podman build -t ams-vita -f Containerfile .
 ```
 
 ## Generation
@@ -130,7 +127,7 @@ Set up a local Python virtual environment for generation:
 ```bash
 python3 -m venv venv
 . venv/bin/activate
-python -m pip install -r scripts/requirements.txt
+python -m pip install pyyaml
 ```
 
 Generation targets are also available separately:
@@ -144,6 +141,10 @@ make generate-roundtrip-tests
 ## Tailoring Source
 
 `spec/ams_vita_49-2_tailoring.yaml` is the source file for AMS GRA tailoring data. Human-readable terminology and field-size notes live in `spec/ams_vita_49-2_tailoring.md`. Generated Markdown and CSV tables live under `spec/generated/`, and generation scripts live under `scripts/`.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the local verification workflow, code style guidelines, and merge request requirements.
 
 ## License
 
