@@ -121,7 +121,9 @@ inline uint32_t eif_payload_mask(uint8_t eif_index) {
 
 inline bool payload_identifier_matches(AckXErrorSubject subject, uint8_t payload_eif_index, uint8_t payload_bit) {
     const SubjectEncoding encoding = encoding_for_subject(subject);
-    return payload_eif_index == encoding.payload_eif_index && payload_bit == encoding.payload_bit;
+    return encoding.subject == subject &&
+           payload_eif_index == encoding.payload_eif_index &&
+           payload_bit == encoding.payload_bit;
 }
 
 inline bool is_valid_ackx_cam(uint32_t cam) {
