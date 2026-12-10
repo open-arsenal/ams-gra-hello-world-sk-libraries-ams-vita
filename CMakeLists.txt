@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
+
 project(ams-vita CXX)
 
 add_library(ams_vita INTERFACE)
