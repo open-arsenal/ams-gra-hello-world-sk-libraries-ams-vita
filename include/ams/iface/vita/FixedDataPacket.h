@@ -20,7 +20,7 @@ public:
     static_assert(Bytes % sizeof(uint32_t) == 0U, "FixedDataPacket capacity must be word-aligned");
 
     static constexpr std::size_t byte_capacity = Bytes;
-    static constexpr std::size_t word_capacity = Bytes / sizeof(uint32_t);
+    static constexpr std::size_t word_capacity = byte_capacity / sizeof(uint32_t);
 
     uint32_t* data() { return words_.data(); }
     const uint32_t* data() const { return words_.data(); }

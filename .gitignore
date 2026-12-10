@@ -1,3 +1,11 @@
 build/
+build-*/
+tests/build/
 .cache/
+.fuzz-corpus/
+fuzz-artifacts/
+.hwsk-ci-bin/
+.sast_sysroot/
+.sast_deps/
+sast_tu/
 tmp/

@@ -169,6 +169,12 @@ struct AckXErrorPayload {
     AckXErrorSubject subject;
     uint32_t error_flags;
     uint16_t error_enum_index;
+
+    constexpr bool operator==(const AckXErrorPayload& other) const noexcept {
+        return subject == other.subject &&
+               error_flags == other.error_flags &&
+               error_enum_index == other.error_enum_index;
+    }
 };
 
 struct DataAddressRecord {

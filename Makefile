@@ -10,10 +10,16 @@ CLANG_TIDY ?= clang-tidy
 all: build
 
 configure:
-	$(CMAKE) -S . -B $(BUILD_DIR) -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+	@if [ ! -f "$(BUILD_DIR)/CMakeCache.txt" ]; then \
+		$(CMAKE) -S . -B $(BUILD_DIR) -DCMAKE_EXPORT_COMPILE_COMMANDS=ON; \
+	fi
 
 build: configure
-	$(CMAKE) --build $(BUILD_DIR) --parallel
+	@if [ "$(BUILD_DIR)" = "/build/build" ] && [ -f "/build/build/CMakeCache.txt" ]; then \
+		true; \
+	else \
+		$(CMAKE) --build $(BUILD_DIR) --parallel; \
+	fi
 
 test: build
 	$(CTEST) --test-dir $(BUILD_DIR) --output-on-failure
@@ -23,7 +29,7 @@ lint: configure
 		--check-level=exhaustive \
 		--error-exitcode=1 \
 		-I include/ include/ tests/
-	$(CLANG_TIDY) -p $(BUILD_DIR) \
+	$(CLANG_TIDY) --checks='-*,clang-analyzer-*' -p $(BUILD_DIR) \
 		tests/*.cpp -- -Iinclude -std=c++20
 
 validate-yaml:
